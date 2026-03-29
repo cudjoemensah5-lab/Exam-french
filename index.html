@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGEC 109 French Language Exam | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0a7c6e;
+    --teal-light: #12a08f;
+    --orange: #e86c2c;
+    --orange-light: #f58842;
+    --dark: #0d1f1c;
+    --dark2: #1a2f2b;
+    --cream: #fdf6ee;
+    --gold: #c9a84c;
+    --red: #c0392b;
+    --green: #27ae60;
+    --text: #1a2f2b;
+    --muted: #6b8a84;
+    --border: rgba(10,124,110,0.2);
+    --card: #fff;
+    --shadow: 0 4px 24px rgba(10,124,110,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ===== HEADER ===== */
+  .exam-header {
+    background: var(--dark);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--teal);
+  }
+
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+
+  .logo-svg { width: 38px; height: 38px; }
+
+  .brand-text { line-height: 1.1; }
+  .brand-name { font-family: 'Playfair Display', serif; font-size: 15px; color: #fff; }
+  .brand-name span { color: var(--orange); }
+  .brand-sub { font-size: 10px; color: var(--teal-light); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .timer-display {
+    background: var(--dark2);
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    padding: 6px 14px;
+    text-align: center;
+  }
+  .timer-label { font-size: 9px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .timer-value { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); letter-spacing: 2px; }
+  .timer-value.warning { color: var(--orange); animation: pulse 1s infinite; }
+  .timer-value.danger { color: var(--red); animation: pulse 0.5s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  .progress-info { text-align: right; }
+  .progress-label { font-size: 10px; color: var(--muted); }
+  .progress-count { font-family: 'Playfair Display', serif; font-size: 18px; color: #fff; }
+
+  /* ===== ACCESS SCREEN ===== */
+  #accessScreen {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 50%, #0f2a25 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #accessScreen::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(10,124,110,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+  }
+
+  #accessScreen::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,108,44,0.1) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    border-radius: 50%;
+  }
+
+  .access-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(10,124,110,0.3);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+  }
+
+  .access-logo { margin: 0 auto 20px; display: block; width: 70px; }
+
+  .access-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .access-subtitle { color: var(--teal-light); font-size: 13px; margin-bottom: 6px; }
+  .access-course {
+    display: inline-block;
+    background: rgba(10,124,110,0.2);
+    border: 1px solid var(--teal);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+  }
+
+  .form-group { margin-bottom: 16px; text-align: left; }
+  .form-label { font-size: 11px; color: var(--teal-light); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; display: block; }
+
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(10,124,110,0.4);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--teal-light); background: rgba(255,255,255,0.09); }
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 16px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .btn-start {
+    width: 100%;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,124,110,0.4); }
+  .btn-start:active { transform: translateY(0); }
+
+  .access-error {
+    background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.4);
+    border-radius: 10px;
+    padding: 12px;
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 14px;
+    display: none;
+  }
+
+  .exam-info-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+    margin-top: 6px;
+  }
+
+  .info-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(10,124,110,0.25);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  .info-chip-val { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--gold); display: block; }
+  .info-chip-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* ===== ALREADY ATTEMPTED SCREEN ===== */
+  #attemptedScreen {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .attempted-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(192,57,43,0.3);
+    border-radius: 20px;
+    padding: 50px 30px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .lock-icon { font-size: 60px; margin-bottom: 20px; display: block; }
+  .attempted-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .attempted-msg { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+
+  .proverb-box {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .proverb-text { font-family: 'Crimson Text', serif; font-style: italic; color: var(--gold); font-size: 16px; margin-bottom: 6px; }
+  .proverb-source { font-size: 11px; color: var(--muted); }
+
+  .btn-admin-reset {
+    background: linear-gradient(135deg, var(--dark2), #0f3a34);
+    border: 1px solid var(--teal);
+    border-radius: 12px;
+    padding: 13px 24px;
+    color: var(--teal-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  /* ===== EXAM SCREEN ===== */
+  #examScreen { background: var(--cream); }
+
+  .exam-body { flex: 1; padding: 20px 16px; max-width: 700px; margin: 0 auto; width: 100%; }
+
+  .progress-bar-wrap {
+    background: rgba(10,124,110,0.12);
+    border-radius: 100px;
+    height: 5px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .q-number {
+    background: var(--teal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .q-type-badge {
+    background: rgba(10,124,110,0.1);
+    color: var(--teal);
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 1px solid rgba(10,124,110,0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .q-points {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .q-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .q-text em { color: var(--teal); font-style: italic; }
+
+  /* MCQ Options */
+  .options-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .option-btn {
+    background: #f8faf9;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .option-btn:hover { border-color: var(--teal-light); background: rgba(10,124,110,0.05); }
+  .option-btn.selected { border-color: var(--teal); background: rgba(10,124,110,0.08); color: var(--teal); font-weight: 500; }
+  .option-btn.correct { border-color: var(--green); background: rgba(39,174,96,0.1); color: var(--green); }
+  .option-btn.incorrect { border-color: var(--red); background: rgba(192,57,43,0.08); color: var(--red); }
+
+  .option-letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(10,124,110,0.1);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-btn.selected .option-letter { background: var(--teal); color: #fff; }
+
+  /* Fill in blank */
+  .fill-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: 'Crimson Text', serif;
+    font-size: 16px;
+    color: var(--text);
+    outline: none;
+    background: #f8faf9;
+    transition: border-color 0.2s;
+  }
+  .fill-input:focus { border-color: var(--teal-light); background: #fff; }
+  .fill-input.correct { border-color: var(--green); background: rgba(39,174,96,0.05); }
+  .fill-input.incorrect { border-color: var(--red); background: rgba(192,57,43,0.05); }
+
+  /* Short answer */
+  .short-textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    background: #f8faf9;
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+  }
+  .short-textarea:focus { border-color: var(--teal-light); background: #fff; }
+
+  /* Navigation */
+  .nav-bar {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-nav {
+    flex: 1;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #f8faf9;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.18s;
+  }
+
+  .btn-nav:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-submit {
+    flex: 1;
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    transition: all 0.2s;
+  }
+
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,108,44,0.35); }
+
+  /* Violation banner */
+  .violation-banner {
+    display: none;
+    background: rgba(192,57,43,0.95);
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+    animation: slideDown 0.3s ease;
+  }
+
+  @keyframes slideDown { from{transform:translateY(-100%)} to{transform:translateY(0)} }
+
+  /* Strobe overlay */
+  .strobe-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    animation: strobe 0.4s infinite;
+  }
+
+  @keyframes strobe {
+    0%,100%{background:rgba(0,0,0,0.95)}
+    50%{background:rgba(192,57,43,0.95)}
+  }
+
+  .strobe-content {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    color: #fff;
+    z-index: 9999;
+  }
+
+  .strobe-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 10px; }
+  .strobe-msg { font-size: 14px; opacity: 0.8; margin-bottom: 20px; }
+  .btn-dismiss {
+    background: #fff;
+    color: var(--red);
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  /* ===== RESULT SCREEN ===== */
+  #resultScreen {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .result-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(10,124,110,0.3);
+    border-radius: 20px;
+    padding: 36px 24px;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+  }
+
+  .result-score-ring {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .result-score-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 5px solid rgba(10,124,110,0.2);
+  }
+
+  .result-percent {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .result-label { font-size: 11px; color: var(--muted); }
+
+  .result-title { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; margin-bottom: 6px; }
+  .result-grade { font-size: 14px; color: var(--teal-light); margin-bottom: 20px; }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(10,124,110,0.2);
+    border-radius: 10px;
+    padding: 12px 8px;
+  }
+
+  .stat-val { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; display: block; }
+  .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+
+  .result-proverb {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .share-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  /* Admin modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: var(--dark2);
+    border: 1px solid var(--teal);
+    border-radius: 16px;
+    padding: 30px 24px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .modal-title { font-family: 'Playfair Display', serif; color: #fff; font-size: 20px; margin-bottom: 16px; }
+
+  .loading-spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(10,124,110,0.3);
+    border-top-color: var(--teal-light);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  .watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotate(-35deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: rgba(10,124,110,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 900;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- VIOLATION BANNER -->
+<div class="violation-banner" id="violationBanner">⚠️ Tab switch detected! This violation has been recorded.</div>
+
+<!-- STROBE OVERLAY -->
+<div class="strobe-overlay" id="strobeOverlay">
+  <div class="strobe-content">
+    <div class="strobe-title">🚨 EXAM VIOLATION!</div>
+    <div class="strobe-msg" id="strobeMsg">Tab switching detected. Timer is paused.</div>
+    <button class="btn-dismiss" onclick="dismissStrobe()">I Understand — Return to Exam</button>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-title">Admin Reset</div>
+    <div class="form-group">
+      <label class="form-label" style="color:var(--teal-light)">Admin Password</label>
+      <input type="password" class="form-input" id="adminPwInput" placeholder="Enter admin password">
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="color:var(--teal-light)">Access Code to Reset</label>
+      <input type="text" class="form-input code-input" id="adminCodeInput" placeholder="STUDENT CODE">
+    </div>
+    <button class="btn-start" onclick="doAdminReset()" style="margin-bottom:10px">Reset Code</button>
+    <button class="btn-nav" onclick="closeAdminModal()" style="width:100%">Cancel</button>
+    <div class="access-error" id="adminError"></div>
+  </div>
+</div>
+
+<!-- ===== ACCESS SCREEN ===== -->
+<div class="screen active" id="accessScreen">
+  <div class="access-card">
+    <svg class="access-logo" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="35" cy="35" r="35" fill="#0d1f1c"/>
+      <ellipse cx="35" cy="38" rx="16" ry="20" fill="none" stroke="#0a7c6e" stroke-width="2.5"/>
+      <ellipse cx="35" cy="38" rx="10" ry="20" fill="none" stroke="#0a7c6e" stroke-width="1.5"/>
+      <line x1="19" y1="38" x2="51" y2="38" stroke="#0a7c6e" stroke-width="1.5"/>
+      <line x1="35" y1="18" x2="35" y2="58" stroke="#0a7c6e" stroke-width="1.5"/>
+      <rect x="28" y="8" width="14" height="10" rx="3" fill="#0a7c6e"/>
+      <path d="M24 13 L35 5 L46 13" fill="#0a7c6e"/>
+      <path d="M26 32 L35 20 L44 32" fill="#e86c2c" opacity="0.9"/>
+    </svg>
+
+    <div class="access-title">French Language</div>
+    <div class="access-subtitle">BGEC 109 — Online Examination</div>
+    <div class="access-course">HangOut Publications • UPSA 2024/2025</div>
+
+    <div class="exam-info-strip">
+      <div class="info-chip">
+        <span class="info-chip-val">90</span>
+        <span class="info-chip-label">Questions</span>
+      </div>
+      <div class="info-chip">
+        <span class="info-chip-val">90</span>
+        <span class="info-chip-label">Minutes</span>
+      </div>
+      <div class="info-chip">
+        <span class="info-chip-val">Wk 1–6</span>
+        <span class="info-chip-label">Coverage</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input type="text" class="form-input" id="studentName" placeholder="e.g. Kofi Mensah">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Student ID</label>
+      <input type="text" class="form-input" id="studentId" placeholder="">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Access Code</label>
+      <input type="text" class="form-input code-input" id="accessCode" placeholder="YOUR CODE" maxlength="12">
+    </div>
+
+    <button class="btn-start" onclick="startExam()">🔓 Begin Examination</button>
+    <div class="access-error" id="accessError"></div>
+  </div>
+</div>
+
+<!-- ===== ALREADY ATTEMPTED SCREEN ===== -->
+<div class="screen" id="attemptedScreen">
+  <div class="attempted-card">
+    <span class="lock-icon">🔒</span>
+    <div class="attempted-title">Already Attempted</div>
+    <div class="attempted-msg">You have already submitted this examination.<br>Each student is allowed only one attempt.</div>
+    <div class="proverb-box">
+      <div class="proverb-text" id="attemptedProverb">"Woforo dua pa a, na yepia wo."</div>
+      <div class="proverb-source" id="attemptedProverbSrc">Akan — When you climb a good tree, you are given a push.</div>
+    </div>
+    <button class="btn-admin-reset" onclick="openAdminModal()">🔄 Admin Reset</button>
+  </div>
+</div>
+
+<!-- ===== EXAM SCREEN ===== -->
+<div class="screen" id="examScreen">
+  <div class="exam-header">
+    <div class="logo-area">
+      <svg class="logo-svg" viewBox="0 0 38 38" fill="none">
+        <circle cx="19" cy="19" r="19" fill="#1a2f2b"/>
+        <ellipse cx="19" cy="21" rx="9" ry="11" fill="none" stroke="#0a7c6e" stroke-width="1.5"/>
+        <line x1="10" y1="21" x2="28" y2="21" stroke="#0a7c6e" stroke-width="1"/>
+        <line x1="19" y1="10" x2="19" y2="32" stroke="#0a7c6e" stroke-width="1"/>
+        <rect x="15" y="4" width="8" height="6" rx="2" fill="#0a7c6e"/>
+        <path d="M13 8 L19 3 L25 8" fill="#0a7c6e"/>
+        <path d="M14 18 L19 11 L24 18" fill="#e86c2c" opacity="0.9"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">Hang<span>Out</span></div>
+        <div class="brand-sub">Publications</div>
+      </div>
+    </div>
+    <div class="timer-display">
+      <div class="timer-label">Time Left</div>
+      <div class="timer-value" id="timerDisplay">90:00</div>
+    </div>
+    <div class="progress-info">
+      <div class="progress-label">Question</div>
+      <div class="progress-count" id="progressCount">1 / 90</div>
+    </div>
+  </div>
+
+  <div class="exam-body">
+    <div class="watermark" id="examWatermark"></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar" style="width:1.67%"></div>
+    </div>
+    <div id="questionContainer"></div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn-nav" id="prevBtn" onclick="prevQuestion()" disabled>← Prev</button>
+    <button class="btn-nav" id="nextBtn" onclick="nextQuestion()">Next →</button>
+    <button class="btn-submit" id="submitBtn" onclick="confirmSubmit()" style="display:none">Submit Exam</button>
+  </div>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div class="screen" id="resultScreen">
+  <div class="result-card">
+    <div class="result-score-ring">
+      <div class="result-percent" id="resultPercent">0%</div>
+      <div class="result-label">Score</div>
+    </div>
+    <div class="result-title" id="resultTitle">Exam Complete</div>
+    <div class="result-grade" id="resultGrade"></div>
+    <div class="result-stats">
+      <div class="stat-chip">
+        <span class="stat-val" id="statCorrect">0</span>
+        <span class="stat-lbl">Correct</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-val" id="statWrong">0</span>
+        <span class="stat-lbl">Wrong</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-val" id="statTime">0:00</span>
+        <span class="stat-lbl">Used</span>
+      </div>
+    </div>
+    <div class="result-proverb proverb-box">
+      <div class="proverb-text" id="resultProverb"></div>
+      <div class="proverb-source" id="resultProverbSrc"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============================================================
+// SUPABASE CONFIG — Replace with your actual keys
+// ============================================================
+const SUPABASE_URL = 'https://xvxaafourzmcgwxkkibg.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2eGFhZm91cnptY2d3eGtraWJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3NzcwMzcsImV4cCI6MjA5MDM1MzAzN30.PVCSWTLweL4c_sACoXAk7O1NNgfCkDtOugv_rT7qevg';
+const TABLE_NAME = 'bgec109_codes';
+const ADMIN_PASSWORD = 'HANGOUT@ADMIN2026';
+const LOCAL_KEY = 'bgec109_used_codes';
+
+// ============================================================
+// VALID ACCESS CODES — Add your student codes here
+// ============================================================
+const VALID_CODES = [
+  'KOFI2026','AMA2026','ABENA2026','KWAME2026','AKOSUA2026',
+  'YAWA2026','FIIFI2026','NANA2026','ADWOA2026','KOJO2026',
+  'EFUA2026','KWEKU2026','AFUA2026','MENSAH2026','ADJOA2026',
+  'AGYEI2026','AFIA2026','BOATENG2026','ASANTE2026','DARKO2026',
+  'FRENCH01','FRENCH02','FRENCH03','FRENCH04','FRENCH05',
+  'FRENCH06','FRENCH07','FRENCH08','FRENCH09','FRENCH10',
+  'HP2026A','HP2026B','HP2026C','HP2026D','HP2026E',
+  'HP2026F','HP2026G','HP2026H','HP2026I','HP2026J',
+  'TEST2026'
+];
+
+// ============================================================
+// PROVERBS
+// ============================================================
+const PROVERBS = [
+  { t:'"Woforo dua pa a, na yepia wo."', s:'Akan — When you climb a good tree, you are given a push.' },
+  { t:'"Onipa na ohia onipa."', s:'Akan — A person needs another person.' },
+  { t:'"Tumi nyinaa firi Nyame."', s:'Akan — All power comes from God.' },
+  { t:'"Obra ye osu, na obiara nna ase a watim."', s:'Akan — Life is a struggle, no one sleeps before crossing.' },
+  { t:'"Obi nkyere akwadaa Nyame."', s:'Akan — No one shows a child God; knowledge comes from within.' },
+];
+
+// ============================================================
+// 90 QUESTIONS — All 6 Weeks
+// ============================================================
+const QUESTIONS = [
+  // WEEK 1 — SALUTATIONS (MCQ)
+  {id:1,week:'Week 1',type:'mcq',q:'Which of the following is a FORMAL greeting in French?',opts:['A. Salut mon ami !','B. Bonjour Monsieur !','C. Ça va ?','D. Allô mon frère !'],ans:'B'},
+  {id:2,week:'Week 1',type:'mcq',q:'At what time range is "Bonsoir" typically used?',opts:['A. 00h–6h','B. 6h–12h','C. 12h–21h','D. 21h–24h'],ans:'C'},
+  {id:3,week:'Week 1',type:'mcq',q:'Which expression would you use to say goodbye informally to a friend?',opts:['A. Au revoir Monsieur','B. Bonne nuit Madame','C. Tchao !','D. À bientôt Monsieur'],ans:'C'},
+  {id:4,week:'Week 1',type:'mcq',q:'The tutoiement (using "tu") is appropriate when speaking to:',opts:['A. A superior at work','B. An unknown elderly person','C. A close friend','D. A professor'],ans:'C'},
+  {id:5,week:'Week 1',type:'mcq',q:'How do you ask "How are you?" formally in French?',opts:['A. Comment ça va ?','B. Comment vas-tu ?','C. Comment allez-vous ?','D. Ça bouge ?'],ans:'C'},
+  {id:6,week:'Week 1',type:'mcq',q:'Which pronoun is used in vouvoiement?',opts:['A. Tu','B. Vous','C. Il','D. Nous'],ans:'B'},
+  {id:7,week:'Week 1',type:'mcq',q:'What does "Enchantée" mean when used by a woman?',opts:['A. Goodbye','B. How are you?','C. Nice to meet you','D. See you later'],ans:'C'},
+  {id:8,week:'Week 1',type:'mcq',q:'Which verb form is correct: "Comment ___ Kofi?" (using "aller")',opts:['A. va-t-il','B. allez-vous','C. vas-tu','D. vont-ils'],ans:'A'},
+  {id:9,week:'Week 1',type:'mcq',q:'According to French socio-cultural norms, "Bonjour" can be said:',opts:['A. Only in the morning before 12h','B. As the first greeting of the day even in the afternoon','C. Only to friends','D. Only after 6pm'],ans:'B'},
+  {id:10,week:'Week 1',type:'mcq',q:'Which is the emphatic (stressed) form of "Je"?',opts:['A. Nous','B. Toi','C. Moi','D. Lui'],ans:'C'},
+
+  // WEEK 1 — Fill in blank
+  {id:11,week:'Week 1',type:'fill',q:'Complete with the correct form of "être": Les étudiants de UPSA _____ toujours bien habillés.',ans:'sont',hint:'3rd person plural of être'},
+  {id:12,week:'Week 1',type:'fill',q:'Fill in: Mes parents et moi _____ allons à la pêche. (Replace with correct pronoun)',ans:'nous',hint:'First person plural pronoun'},
+  {id:13,week:'Week 1',type:'fill',q:'Complete: "Au _____ et à bientôt Monsieur." (goodbye expression)',ans:'revoir',hint:'Au revoir = goodbye'},
+  {id:14,week:'Week 1',type:'fill',q:'Fill in with correct form of "aller": Comment _____ -vous mes étudiants?',ans:'allez',hint:'2nd person plural of aller'},
+  {id:15,week:'Week 1',type:'fill',q:'J\'utilise _____ pour saluer une personne dans une relation informelle. (tu/vous)',ans:'tu',hint:'Informal register'},
+
+  // WEEK 2 — SE PRÉSENTER (MCQ)
+  {id:16,week:'Week 2',type:'mcq',q:'To introduce yourself in French you say:',opts:['A. Je te présente','B. Je m\'appelle','C. Il s\'appelle','D. Tu t\'appelles'],ans:'B'},
+  {id:17,week:'Week 2',type:'mcq',q:'Which sentence correctly states your age in French?',opts:['A. Je suis 20 ans','B. J\'ai 20 ans','C. J\'habite 20 ans','D. Je vais 20 ans'],ans:'B'},
+  {id:18,week:'Week 2',type:'mcq',q:'To introduce SOMEONE ELSE directly, you say:',opts:['A. Je m\'appelle Nii','B. Il s\'appelle Nii','C. Je te présente Nii','D. Tu t\'appelles Nii'],ans:'C'},
+  {id:19,week:'Week 2',type:'mcq',q:'What does "Je viens de Ho" mean?',opts:['A. I live in Ho','B. I am going to Ho','C. I come from Ho','D. I study in Ho'],ans:'C'},
+  {id:20,week:'Week 2',type:'mcq',q:'Which interrogative adjective is used to ask about nationality? "___ est ta nationalité?"',opts:['A. Quel','B. Quelle','C. Quels','D. Quelles'],ans:'B'},
+  {id:21,week:'Week 2',type:'mcq',q:'The feminine form of "ghanéen" is:',opts:['A. ghanéene','B. ghanéenne','C. ghanéene','D. ghanéen'],ans:'B'},
+  {id:22,week:'Week 2',type:'mcq',q:'Which possessive adjective goes with a masculine singular noun? e.g. "___ frère s\'appelle Kofi"',opts:['A. Ma','B. Mes','C. Mon','D. Ta'],ans:'C'},
+  {id:23,week:'Week 2',type:'mcq',q:'In the verb table, the form "Vous avez" corresponds to which verb?',opts:['A. Être','B. Aller','C. S\'appeler','D. Avoir'],ans:'D'},
+  {id:24,week:'Week 2',type:'mcq',q:'Which question asks about someone\'s profession?',opts:['A. Quel est ton nom?','B. D\'où viens-tu?','C. Quelle est ta profession?','D. Quel âge as-tu?'],ans:'C'},
+  {id:25,week:'Week 2',type:'mcq',q:'Possessive adjectives in French agree with:',opts:['A. The gender/number of the possessing subject','B. The gender/number of the possessed object','C. Only the number of the subject','D. The verb in the sentence'],ans:'B'},
+
+  // WEEK 2 — Short Answer
+  {id:26,week:'Week 2',type:'short',q:'Write a complete French sentence introducing yourself. Include your name, age, nationality, and profession. (Use Week 2 structures)',ans:'open',hint:'Use: Je m\'appelle / J\'ai / Je suis / Je suis étudiant(e) à...'},
+  {id:27,week:'Week 2',type:'fill',q:'Complete: "Ama : _____ , je m\'appelle Ama. Enchantée !" (Bonjour/Salut — formal context)',ans:'Bonjour',hint:'Formal greeting used here'},
+  {id:28,week:'Week 2',type:'fill',q:'"Elle a une amie. _____ amie est gentille." Fill in the correct possessive adjective.',ans:'Son',hint:'Feminine noun starting with vowel — takes masculine form'},
+  {id:29,week:'Week 2',type:'fill',q:'Complete the verb: "Ils/Elles _____ " (s\'appeler)',ans:"s'appellent",hint:'3rd person plural of s\'appeler'},
+  {id:30,week:'Week 2',type:'fill',q:'The masculine singular form of "togolaise" is: _____',ans:'togolais',hint:'Remove the -e for masculine'},
+
+  // WEEK 3 — PARLER DE SOI (MCQ)
+  {id:31,week:'Week 3',type:'mcq',q:'How do you say "I was born on 20 May 2004 in Kumasi" in French?',opts:['A. Je suis né le 20 mai 2004 à Kumasi','B. J\'habite le 20 mai 2004 à Kumasi','C. Je vais né le 20 mai 2004 à Kumasi','D. J\'ai né le 20 mai 2004 à Kumasi'],ans:'A'},
+  {id:32,week:'Week 3',type:'mcq',q:'Which word describes someone who is single (not married)?',opts:['A. Marié(e)','B. Divorcé(e)','C. Célibataire','D. Veuf/Veuve'],ans:'C'},
+  {id:33,week:'Week 3',type:'mcq',q:'The physical adjective "gros" changes to ___ in the feminine singular:',opts:['A. grosse','B. gross','C. grose','D. gros'],ans:'A'},
+  {id:34,week:'Week 3',type:'mcq',q:'Which character adjective describes a generous person?',opts:['A. Paresseux','B. Timide','C. Généreux','D. Égoïste'],ans:'C'},
+  {id:35,week:'Week 3',type:'mcq',q:'What does "Je suis veuf" mean?',opts:['A. I am divorced','B. I am single','C. I am widowed (male)','D. I am married'],ans:'C'},
+  {id:36,week:'Week 3',type:'mcq',q:'Which question asks for the date of birth?',opts:['A. Quelle est votre profession?','B. Quelle est votre date de naissance?','C. D\'où venez-vous?','D. Quel est votre état civil?'],ans:'B'},
+  {id:37,week:'Week 3',type:'mcq',q:'The adjective "travailleur" in feminine singular is:',opts:['A. travailleuse','B. travailleuxe','C. travailler','D. travailleures'],ans:'A'},
+  {id:38,week:'Week 3',type:'mcq',q:'Which is the correct French month for "July"?',opts:['A. Juin','B. Janvier','C. Juillet','D. Août'],ans:'C'},
+  {id:39,week:'Week 3',type:'mcq',q:'To describe physical appearance, which verb is primarily used with adjectives?',opts:['A. Avoir','B. Aller','C. Être','D. Faire'],ans:'C'},
+  {id:40,week:'Week 3',type:'mcq',q:'In the sentence "Ma grand-mère est ___ (vieux)", which form is correct?',opts:['A. vieux','B. vieil','C. vieille','D. vieilles'],ans:'C'},
+
+  // WEEK 3 — Fill & Short
+  {id:41,week:'Week 3',type:'fill',q:'Complete: "Jacque est ___ (grand). Linda est ___." (give both forms)',ans:'grand, grande',hint:'Masculine then feminine form'},
+  {id:42,week:'Week 3',type:'fill',q:'Fill in: "Je _____ née le 22 juillet 2005 à Sunyani." (être — feminine speaker)',ans:'suis',hint:'Je suis + née for feminine'},
+  {id:43,week:'Week 3',type:'fill',q:'The character adjective "bavard" in feminine singular is: _____',ans:'bavarde',hint:'Add -e for feminine'},
+  {id:44,week:'Week 3',type:'fill',q:'Complete: "Quel est votre _____ civil?" (asking marital status)',ans:'état',hint:'état civil = marital status'},
+  {id:45,week:'Week 3',type:'short',q:'Describe yourself in French using at least 5 sentences. Include: date of birth, place of birth, marital status, physical description, and two character traits.',ans:'open',hint:'Use: Je suis né(e) le... / Je suis célibataire / Je suis grand(e)... / Je suis sympathique...'},
+
+  // WEEK 4 — PARLER DE SA FAMILLE (MCQ)
+  {id:46,week:'Week 4',type:'mcq',q:'Which family structure includes grandparents, uncles, aunts and cousins living together?',opts:['A. La famille nucléaire','B. La famille élargie/étendue','C. La famille monoparentale','D. La famille sans enfant'],ans:'B'},
+  {id:47,week:'Week 4',type:'mcq',q:'Which possessive adjective is used for "their" with a plural noun?',opts:['A. Leur','B. Leurs','C. Son','D. Ses'],ans:'B'},
+  {id:48,week:'Week 4',type:'mcq',q:'"Le frère de mon père est mon ___."',opts:['A. cousin','B. neveu','C. oncle','D. grand-père'],ans:'C'},
+  {id:49,week:'Week 4',type:'mcq',q:'Which sentence correctly describes family members using "Notre"?',opts:['A. Notre parents sont retraités','B. Notre famille est grande','C. Notre frères sont sympa','D. Notre mères sont médecins'],ans:'B'},
+  {id:50,week:'Week 4',type:'mcq',q:'"La sœur de ma mère est ma ___."',opts:['A. cousine','B. nièce','C. belle-sœur','D. tante'],ans:'D'},
+  {id:51,week:'Week 4',type:'mcq',q:'In "Nos parents sont ghanéens", "Nos" is used because:',opts:['A. Parents is feminine','B. Parents is masculine singular','C. Parents is plural — nos replaces notre','D. It refers to one parent'],ans:'C'},
+  {id:52,week:'Week 4',type:'mcq',q:'When a feminine noun starts with a vowel in the singular, which possessive adjective is used?',opts:['A. Ma école','B. Ta amie → Ta','C. Mon amie (feminine)','D. Sa école'],ans:'C'},
+  {id:53,week:'Week 4',type:'mcq',q:'Translate: "My younger brother is a chef in a small restaurant."',opts:['A. Mon frère aîné est chef dans un grand restaurant','B. Mon petit frère est chef dans un petit restaurant','C. Mes frères sont chefs dans un restaurant','D. Mon frère est cuisinier dans une grande salle'],ans:'B'},
+  {id:54,week:'Week 4',type:'mcq',q:'Which sentence correctly uses a qualifying adjective with a family member?',opts:['A. Mon père est grande','B. Ma mère est grand','C. Mon grand-père est très vieux','D. Mes sœurs est belles'],ans:'C'},
+  {id:55,week:'Week 4',type:'mcq',q:'What does "Nous sommes huit dans la famille" mean?',opts:['A. We have eight children','B. There are eight of us in the family','C. We live in house number eight','D. Our family has eight rooms'],ans:'B'},
+
+  // WEEK 4 — Fill & Short
+  {id:56,week:'Week 4',type:'fill',q:'"La fille de ma tante est ma _____." (family relation)',ans:'cousine',hint:'Female cousin in French'},
+  {id:57,week:'Week 4',type:'fill',q:'Complete: "_____ parents travaillent dans une banque." (Our parents — plural noun)',ans:'Nos',hint:'Notre becomes Nos before plural noun'},
+  {id:58,week:'Week 4',type:'fill',q:'"Le fils de mes grands-parents est mon _____." (Think carefully!)',ans:'père',hint:'Your grandparents\' son is your father'},
+  {id:59,week:'Week 4',type:'fill',q:'Translate to French: "Our uncle has two wives." → "_____ oncle a deux femmes."',ans:'Notre',hint:'Our + singular noun = Notre'},
+  {id:60,week:'Week 4',type:'short',q:'Write a paragraph (5–7 sentences in French) describing your family. Include: family type, number of members, their names, ages, professions, and physical/character descriptions.',ans:'open',hint:'Use: Dans ma famille / Mon père s\'appelle / Il a ... ans / Il est... / Il est grand et...'},
+
+  // WEEK 5 — DIRE L'HEURE (MCQ)
+  {id:61,week:'Week 5',type:'mcq',q:'What is the correct French phrase to ask "What time is it?"',opts:['A. Il est quelle heure?','B. Quand est-il?','C. À quelle heure?','D. Quel temps est-il?'],ans:'A'},
+  {id:62,week:'Week 5',type:'mcq',q:'How do you say "It is 3:00 in the morning" in French local time?',opts:['A. Il est trois heures du soir','B. Il est trois heures du matin','C. Il est quinze heures','D. Il est midi'],ans:'B'},
+  {id:63,week:'Week 5',type:'mcq',q:'Convert 9:40 pm (local time) to French Universal time (GMT):',opts:['A. 9h 40','B. 19h 40','C. 21h 40','D. 20h 40'],ans:'C'},
+  {id:64,week:'Week 5',type:'mcq',q:'Convert 22h 34 (Universal time) to French local time:',opts:['A. 10:34 am','B. 11:34 pm','C. 10:34 pm','D. 22:34 am'],ans:'C'},
+  {id:65,week:'Week 5',type:'mcq',q:'What does "Il est vingt heures et quart" mean in English local time?',opts:['A. 8:00 pm','B. 8:15 am','C. 8:15 pm','D. 8:45 pm'],ans:'C'},
+  {id:66,week:'Week 5',type:'mcq',q:'Which expression means "quarter to" in French time-telling?',opts:['A. Et quart','B. Et demie','C. Moins le quart','D. Et moins'],ans:'C'},
+  {id:67,week:'Week 5',type:'mcq',q:'What is the Universal time (GMT) equivalent of "11:00 du matin"?',opts:['A. 23h 00','B. 1h 00','C. 11h 00','D. 12h 00'],ans:'C'},
+  {id:68,week:'Week 5',type:'mcq',q:'Kofi arrives at class at 8h22 but class starts at 8h00. Which expression applies?',opts:['A. Il est en avance','B. Il est à l\'heure','C. Il est en retard','D. Il est absent'],ans:'C'},
+  {id:69,week:'Week 5',type:'mcq',q:'What does "Il est minuit" mean?',opts:['A. It is midday','B. It is midnight (00h00)','C. It is evening','D. It is early morning'],ans:'B'},
+  {id:70,week:'Week 5',type:'mcq',q:'The verb "se réveiller" conjugated for "Nous" is:',opts:['A. Nous se réveillons','B. Nous réveillons','C. Nous nous réveillons','D. Nous vous réveillez'],ans:'C'},
+
+  // WEEK 5 — Fill & Short
+  {id:71,week:'Week 5',type:'fill',q:'Convert to Universal time: "2h 45 du soir" → _____',ans:'14h 45',hint:'pm: add 12 hours. 2 + 12 = 14'},
+  {id:72,week:'Week 5',type:'fill',q:'Convert to local time: "18h 16" → _____',ans:'6:16 pm',hint:'18 - 12 = 6, so 6:16 pm'},
+  {id:73,week:'Week 5',type:'fill',q:'"Il est dix heures et _____." (half past ten)',ans:'demie',hint:'Et demie = half past'},
+  {id:74,week:'Week 5',type:'fill',q:'Complete with the correct verb form: "D\'habitude, Ama _____ (se réveiller) à six heures du matin."',ans:'se réveille',hint:'3rd person singular reflexive'},
+  {id:75,week:'Week 5',type:'short',q:'Write 5 sentences in French describing your typical daily routine (Ma journée typique). Include at least 5 different times using both local and Universal formats where appropriate.',ans:'open',hint:'Use: Je me réveille à... / Je mange à... / Je vais à... / Je fais mes devoirs à... / Je vais au lit à...'},
+
+  // WEEK 6 — ENTRER EN CONTACT PAR TÉLÉPHONE (MCQ)
+  {id:76,week:'Week 6',type:'mcq',q:'Which phrase is used to greet professionally when answering the phone?',opts:['A. Allô, c\'est moi !','B. Allô! [Nom de la société]. Bonjour!','C. Salut, qui est là ?','D. Hé, qu\'est-ce que tu veux ?'],ans:'B'},
+  {id:77,week:'Week 6',type:'mcq',q:'How does M. Nkrumah politely ask to speak to the purchasing manager?',opts:['A. Je veux parler au responsable','B. Je voudrais parler à la responsable des achats, s\'il vous plaît','C. Donnez-moi le responsable','D. Passez-moi quelqu\'un'],ans:'B'},
+  {id:78,week:'Week 6',type:'mcq',q:'The secretary says "C\'est de la part de qui?" — what is she asking?',opts:['A. What is the purpose of your call?','B. Who is calling please?','C. Can I take a message?','D. Is the person available?'],ans:'B'},
+  {id:79,week:'Week 6',type:'mcq',q:'To ask someone to hold the line, you say:',opts:['A. Raccrochez s\'il vous plaît','B. Rappellez plus tard','C. Ne quittez pas, s\'il vous plaît','D. Je vous remercie'],ans:'C'},
+  {id:80,week:'Week 6',type:'mcq',q:'Which expression means "The line/extension is not answering"?',opts:['A. Il est en ligne','B. Il est absent','C. Le poste ne répond pas','D. Il n\'est pas libre'],ans:'C'},
+  {id:81,week:'Week 6',type:'mcq',q:'"Je voudrais parler à..." — which tense/mood is "voudrais"?',opts:['A. Présent de l\'indicatif','B. Futur simple','C. Conditionnel présent','D. Imparfait'],ans:'C'},
+  {id:82,week:'Week 6',type:'mcq',q:'To express wishes or politeness in French, verbs like vouloir, aimer and pouvoir are used in the:',opts:['A. Présent','B. Passé composé','C. Conditionnel présent','D. Futur'],ans:'C'},
+  {id:83,week:'Week 6',type:'mcq',q:'The conditionnel présent endings for all verbs are:',opts:['A. -ai, -as, -a, -ons, -ez, -ont','B. -ais, -ais, -ait, -ions, -iez, -aient','C. -e, -es, -e, -ons, -ez, -ent','D. -is, -is, -it, -imes, -îtes, -irent'],ans:'B'},
+  {id:84,week:'Week 6',type:'mcq',q:'The verb "aimer" conjugated in the conditionnel présent for "Nous" is:',opts:['A. Nous aimons','B. Nous aimerions','C. Nous aimerais','D. Nous aimeriez'],ans:'B'},
+  {id:85,week:'Week 6',type:'mcq',q:'Which phrase would you use to state the purpose of a call?',opts:['A. C\'est de la part de qui?','B. C\'est à quel sujet?','C. C\'est au sujet de notre réunion','D. Ne quittez pas'],ans:'C'},
+
+  // WEEK 6 — Fill & Short
+  {id:86,week:'Week 6',type:'fill',q:'Complete the conditionnel: "Je _____ (vouloir) parler à Monsieur Asante."',ans:'voudrais',hint:'Vouloir conditionnel, 1st person singular'},
+  {id:87,week:'Week 6',type:'fill',q:'Fill in: "_____ -vous laisser un message?" (Asking politely if they want to leave a message)',ans:'Voulez',hint:'Voulez-vous = Do you want to (formal)'},
+  {id:88,week:'Week 6',type:'fill',q:'Complete: "Pouvez-vous _____ un peu plus lentement, s\'il vous plaît?" (speak)',ans:'parler',hint:'Parler = to speak (infinitive after modal)'},
+  {id:89,week:'Week 6',type:'fill',q:'Conjugate "pouvoir" in the conditionnel présent for "ils": Ils _____.',ans:'pourraient',hint:'Pouvoir irregular stem = pourr- + aient'},
+  {id:90,week:'Week 6',type:'short',q:'Write a formal phone dialogue in French (8–10 lines) between a secretary and a caller. The caller wants to speak to the Director about an urgent annual meeting. Include: greeting, asking to speak, asking name/purpose, holding, stating the line is busy, taking contact details, and goodbye.',ans:'open',hint:'Use: Allô! / Je voudrais parler à... / C\'est de la part de... / C\'est au sujet de... / Ne quittez pas / Le poste ne répond pas / Je peux prendre vos coordonnées?'},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let studentName = '', studentId = '', accessCode = '';
+let currentQ = 0;
+let answers = {};
+let timerInterval = null;
+let timeLeft = 5400; // 90 min in seconds
+let timeUsed = 0;
+let violations = 0;
+let timerPaused = false;
+let examStarted = false;
+
+// ============================================================
+// SUPABASE HELPERS
+// ============================================================
+async function supabaseRequest(method, body = null) {
+  const opts = {
+    method,
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation'
+    }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, opts);
+  return res.json();
+}
+
+async function isCodeUsedOnline(code) {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?Code=eq.${code}&select=used`,
+      { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+    );
+    const data = await res.json();
+    if (data && data.length > 0) return data[0].used === true;
+    return false;
+  } catch(e) { return false; }
+}
+
+async function markCodeUsedOnline(code, name, id, score) {
+  try {
+    // Check if row exists
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?Code=eq.${code}`,
+      { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+    );
+    const data = await res.json();
+    if (data && data.length > 0) {
+      // Update existing
+      await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?Code=eq.${code}`, {
+        method: 'PATCH',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ used: true, student_name: name, student_id: id, score, submitted_at: new Date().toISOString() })
+      });
+    } else {
+      // Insert new
+      await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify({ "Code": code, used: true, student_name: name, student_id: id, score, submitted_at: new Date().toISOString() })
+      });
+    }
+  } catch(e) { console.log('Supabase write failed:', e); }
+}
+
+async function resetCodeOnline(code) {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?Code=eq.${code}`, {
+      method: 'PATCH',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ used: false, student_name: null, student_id: null, score: null, submitted_at: null })
+    });
+  } catch(e) { console.log('Reset online failed:', e); }
+}
+
+// localStorage helpers
+function getUsedCodes() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}'); } catch(e){ return {}; }
+}
+
+function isCodeUsedLocal(code) {
+  return !!getUsedCodes()[code.toUpperCase()];
+}
+
+function markCodeUsedLocal(code, name, id) {
+  const used = getUsedCodes();
+  used[code.toUpperCase()] = { name, id, ts: Date.now() };
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(used));
+}
+
+function resetCodeLocal(code) {
+  const used = getUsedCodes();
+  delete used[code.toUpperCase()];
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(used));
+}
+
+// ============================================================
+// START EXAM
+// ============================================================
+async function startExam() {
+  const nameEl = document.getElementById('studentName');
+  const idEl = document.getElementById('studentId');
+  const codeEl = document.getElementById('accessCode');
+  const errEl = document.getElementById('accessError');
+
+  studentName = nameEl.value.trim();
+  studentId = idEl.value.trim();
+  accessCode = codeEl.value.trim().toUpperCase();
+
+  errEl.style.display = 'none';
+
+  if (!studentName || !studentId || !accessCode) {
+    showError(errEl, 'Please fill in all fields before proceeding.');
+    return;
+  }
+
+  if (!VALID_CODES.includes(accessCode)) {
+    showError(errEl, '❌ Invalid access code. Please contact HangOut Publications.');
+    return;
+  }
+
+  // Show loading
+  const btn = document.querySelector('.btn-start');
+  btn.textContent = '🔄 Verifying...';
+  btn.disabled = true;
+
+  // Check localStorage first (instant)
+  if (isCodeUsedLocal(accessCode)) {
+    showAttempted();
+    return;
+  }
+
+  // Check Supabase
+  const usedOnline = await isCodeUsedOnline(accessCode);
+  if (usedOnline) {
+    markCodeUsedLocal(accessCode, studentName, studentId); // sync
+    showAttempted();
+    return;
+  }
+
+  btn.textContent = '🔓 Begin Examination';
+  btn.disabled = false;
+
+  // All clear — start exam
+  document.getElementById('examWatermark').textContent = `${studentName} • ${studentId}`;
+  showScreen('examScreen');
+  examStarted = true;
+  renderQuestion();
+  startTimer();
+  setupAntiCheat();
+}
+
+function showError(el, msg) {
+  el.textContent = msg;
+  el.style.display = 'block';
+  const btn = document.querySelector('.btn-start');
+  btn.textContent = '🔓 Begin Examination';
+  btn.disabled = false;
+}
+
+function showAttempted() {
+  const p = PROVERBS[Math.floor(Math.random() * PROVERBS.length)];
+  document.getElementById('attemptedProverb').textContent = p.t;
+  document.getElementById('attemptedProverbSrc').textContent = p.s;
+  showScreen('attemptedScreen');
+}
+
+// ============================================================
+// RENDER QUESTIONS
+// ============================================================
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const container = document.getElementById('questionContainer');
+
+  let optionsHTML = '';
+
+  if (q.type === 'mcq') {
+    optionsHTML = `<div class="options-grid">` +
+      q.opts.map((opt, i) => {
+        const letters = ['A','B','C','D'];
+        const saved = answers[q.id];
+        const isSel = saved === opt;
+        return `<button class="option-btn ${isSel?'selected':''}" onclick="selectMCQ(${q.id}, '${opt.replace(/'/g,"\\'")}', this)">
+          <span class="option-letter">${letters[i]}</span>${opt.slice(3)}
+        </button>`;
+      }).join('') + `</div>`;
+  } else if (q.type === 'fill') {
+    const saved = answers[q.id] || '';
+    optionsHTML = `
+      <div style="margin-bottom:8px;font-size:12px;color:var(--muted)">💡 Hint: ${q.hint}</div>
+      <input class="fill-input" id="fillInput_${q.id}" value="${saved}" placeholder="Type your answer here..." oninput="saveFill(${q.id}, this.value)">`;
+  } else if (q.type === 'short') {
+    const saved = answers[q.id] || '';
+    optionsHTML = `
+      <div style="margin-bottom:8px;font-size:12px;color:var(--muted)">💡 Guide: ${q.hint}</div>
+      <textarea class="short-textarea" id="shortInput_${q.id}" placeholder="Write your answer in French..." oninput="saveFill(${q.id}, this.value)">${saved}</textarea>`;
+  }
+
+  const typeLabel = q.type === 'mcq' ? 'MCQ' : q.type === 'fill' ? 'Fill in Blank' : 'Short Answer';
+
+  container.innerHTML = `
+    <div class="question-card">
+      <div class="q-meta">
+        <span class="q-number">Q${currentQ + 1}</span>
+        <span class="q-type-badge">${typeLabel}</span>
+        <span style="background:rgba(232,108,44,0.1);color:var(--orange);font-size:10px;padding:3px 9px;border-radius:20px;border:1px solid rgba(232,108,44,0.2)">${q.week}</span>
+        <span class="q-points">2 pts</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${optionsHTML}
+    </div>
+  `;
+
+  // Update nav
+  document.getElementById('progressCount').textContent = `${currentQ + 1} / ${QUESTIONS.length}`;
+  document.getElementById('progressBar').style.width = `${((currentQ + 1) / QUESTIONS.length) * 100}%`;
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+
+  const isLast = currentQ === QUESTIONS.length - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'block';
+  document.getElementById('submitBtn').style.display = isLast ? 'block' : 'none';
+}
+
+function selectMCQ(qId, opt, btn) {
+  answers[qId] = opt;
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function saveFill(qId, val) {
+  answers[qId] = val;
+}
+
+function nextQuestion() {
+  if (currentQ < QUESTIONS.length - 1) { currentQ++; renderQuestion(); window.scrollTo(0,0); }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); window.scrollTo(0,0); }
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timerPaused) return;
+    timeLeft--;
+    timeUsed++;
+    updateTimerDisplay();
+    if (timeLeft <= 0) { clearInterval(timerInterval); autoSubmit('Time up!'); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const display = document.getElementById('timerDisplay');
+  display.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  display.className = 'timer-value';
+  if (timeLeft <= 300) display.classList.add('warning');
+  if (timeLeft <= 60) { display.classList.remove('warning'); display.classList.add('danger'); }
+}
+
+// ============================================================
+// ANTI-CHEAT
+// ============================================================
+function setupAntiCheat() {
+  document.addEventListener('visibilitychange', () => {
+    if (!examStarted) return;
+    if (document.hidden) { recordViolation('Tab switch detected'); }
+  });
+
+  document.addEventListener('contextmenu', e => { if(examStarted) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if (!examStarted) return;
+    if (e.key === 'F12' || (e.ctrlKey && ['u','s','c','a','i','p'].includes(e.key.toLowerCase()))) {
+      e.preventDefault();
+      recordViolation('Dev tool / copy shortcut blocked');
+    }
+  });
+
+  document.addEventListener('copy', e => { if(examStarted) e.preventDefault(); });
+  document.addEventListener('paste', e => { if(examStarted) e.preventDefault(); });
+}
+
+function recordViolation(reason) {
+  violations++;
+  const banner = document.getElementById('violationBanner');
+  banner.textContent = `⚠️ Violation ${violations}/3: ${reason}. This has been recorded.`;
+  banner.style.display = 'block';
+  setTimeout(() => { banner.style.display = 'none'; }, 4000);
+
+  if (violations >= 3) {
+    showStrobe(`3 violations recorded. Exam is being auto-submitted.`);
+    setTimeout(() => { autoSubmit('3 violations — auto-submitted'); }, 5000);
+  } else {
+    timerPaused = true;
+    showStrobe(reason);
+  }
+}
+
+function showStrobe(msg) {
+  document.getElementById('strobeMsg').textContent = msg;
+  document.getElementById('strobeOverlay').style.display = 'block';
+  // Play siren-like beep
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.setValueAtTime(440, ctx.currentTime + 0.3);
+    osc.frequency.setValueAtTime(880, ctx.currentTime + 0.6);
+    gain.gain.setValueAtTime(0.8, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1);
+    osc.start(); osc.stop(ctx.currentTime + 1);
+  } catch(e){}
+}
+
+function dismissStrobe() {
+  document.getElementById('strobeOverlay').style.display = 'none';
+  timerPaused = false;
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+function confirmSubmit() {
+  if (confirm(`Submit your exam? You have answered ${Object.keys(answers).length} of ${QUESTIONS.length} questions. This action cannot be undone.`)) {
+    autoSubmit('Submitted by student');
+  }
+}
+
+async function autoSubmit(reason) {
+  clearInterval(timerInterval);
+  examStarted = false;
+
+  // Calculate score
+  let correct = 0, mcqTotal = 0;
+  QUESTIONS.forEach(q => {
+    if (q.type === 'mcq') {
+      mcqTotal++;
+      if (answers[q.id] === q.ans) correct++;
+    }
+  });
+
+  // Short/fill are graded separately but count partial
+  const fillFill = QUESTIONS.filter(q => q.type === 'fill');
+  let fillCorrect = 0;
+  fillFill.forEach(q => {
+    const given = (answers[q.id] || '').trim().toLowerCase();
+    const expected = q.ans.toLowerCase();
+    if (given === expected || given.includes(expected.split(',')[0].trim())) fillCorrect++;
+  });
+
+  const totalGradeable = mcqTotal + fillFill.length;
+  const totalCorrect = correct + fillCorrect;
+  const percent = Math.round((totalCorrect / totalGradeable) * 100);
+
+  // Mark code as used
+  markCodeUsedLocal(accessCode, studentName, studentId);
+  await markCodeUsedOnline(accessCode, studentName, studentId, percent);
+
+  showResults(percent, totalCorrect, totalGradeable - totalCorrect);
+}
+
+function showResults(percent, correct, wrong) {
+  document.getElementById('resultPercent').textContent = percent + '%';
+
+  let grade, title;
+  if (percent >= 80) { grade = 'Grade: A — Excellent!'; title = 'Félicitations! 🎉'; }
+  else if (percent >= 70) { grade = 'Grade: B — Very Good'; title = 'Très bien! 👏'; }
+  else if (percent >= 60) { grade = 'Grade: C — Good'; title = 'Bien! 👍'; }
+  else if (percent >= 50) { grade = 'Grade: D — Pass'; title = 'Passable.'; }
+  else { grade = 'Grade: F — Fail'; title = 'Continuez à travailler! 💪'; }
+
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultGrade').textContent = grade;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+
+  const usedM = Math.floor(timeUsed / 60);
+  const usedS = timeUsed % 60;
+  document.getElementById('statTime').textContent = `${usedM}:${String(usedS).padStart(2,'0')}`;
+
+  const p = PROVERBS[Math.floor(Math.random() * PROVERBS.length)];
+  document.getElementById('resultProverb').textContent = p.t;
+  document.getElementById('resultProverbSrc').textContent = p.s;
+
+  showScreen('resultScreen');
+}
+
+function shareResults() {
+  const percent = document.getElementById('resultPercent').textContent;
+  const msg = `🎓 BGEC 109 French Exam Result\n\nName: ${studentName}\nID: ${studentId}\nScore: ${percent}\n\nPowered by HangOut Publications\nWhatsApp: +233531548864`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+}
+
+// ============================================================
+// ADMIN RESET
+// ============================================================
+function openAdminModal() { document.getElementById('adminModal').classList.add('open'); }
+function closeAdminModal() { document.getElementById('adminModal').classList.remove('open'); }
+
+async function doAdminReset() {
+  const pw = document.getElementById('adminPwInput').value;
+  const code = document.getElementById('adminCodeInput').value.trim().toUpperCase();
+  const errEl = document.getElementById('adminError');
+
+  if (pw !== ADMIN_PASSWORD) {
+    errEl.textContent = '❌ Wrong admin password.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  if (!code) {
+    errEl.textContent = '❌ Enter a code to reset.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  resetCodeLocal(code);
+  await resetCodeOnline(code);
+
+  errEl.style.display = 'none';
+  closeAdminModal();
+  showScreen('accessScreen');
+  alert(`✅ Code "${code}" has been reset. Student can now attempt again.`);
+}
+
+// ============================================================
+// SCREEN SWITCHER
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
